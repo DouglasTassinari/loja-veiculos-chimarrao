@@ -32,7 +32,7 @@ jobs:
       # Data em que o PostgreSQL grátis do Render expira (AAAA-MM-DD). A 7 dias do prazo o monitor
       # falha de propósito, para chegar e-mail enquanto ainda dá tempo de trocar o banco.
       # Deixe vazio para desligar este aviso.
-      DB_EXPIRA_EM: "2026-11-29"
+      DB_EXPIRA_EM: ""
     steps:
       - uses: actions/checkout@v5
 
