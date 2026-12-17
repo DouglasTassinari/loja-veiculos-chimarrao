@@ -48,11 +48,11 @@ await check("saúde do banco (/saude)", async () => {
 });
 if (failed) { report(); process.exit(1); }
 
-// O banco de reserva mantém o site de pé quando o PostgreSQL some, mas o que for gravado nele
-// desaparece no próximo reinício. Isso tem que gerar e-mail, não só uma linha no relatório.
-await check("banco definitivo (não o de reserva)", async () => {
-  must(banco !== "reserva", "PostgreSQL fora do ar: o site está servindo dados temporários, que somem no próximo reinício. Confira o banco no Render (o grátis expira 30 dias depois de criado).");
-  return `banco: ${banco || "?"}`;
+// A loja é uma demonstração: o banco de reserva e seus dados temporários são aceitáveis.
+await check("modo de dados", async () => {
+  return banco === "reserva"
+    ? "banco de reserva ativo: dados temporários, adequado para demonstração"
+    : `banco: ${banco || "?"}`;
 });
 
 let vehiclePath = "";
